@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StudyBudget | Decision Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef2f6;color:#17283a;font:16px system-ui,sans-serif}main{max-width:850px;margin:auto;padding:28px}header{background:#152d45;color:white;padding:28px;border-radius:18px}h1{margin:0;font-size:2.5rem}h2{font-size:1.3rem}p{line-height:1.5}.card{background:white;border-radius:16px;padding:22px;margin-top:16px}label{display:block;margin:14px 0}input[type=range]{width:100%;accent-color:#007c83}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:#e0f3ef;padding:15px;border-radius:10px}.stat strong{display:block;font-size:1.6rem}.row{margin:16px 0}.track{height:13px;background:#e3e9ee;border-radius:8px;overflow:hidden}.bar{height:100%;background:#007c83}.muted{color:#485d70;font-size:.9rem}button{padding:10px 18px;border:0;border-radius:9px;background:#152d45;color:white;cursor:pointer} @media(max-width:540px){main{padding:12px}.stats{grid-template-columns:1fr}}
+</style>
+<main><header><div>MATHEMATICAL DECISION LAB</div><h1>StudyBudget</h1><p>Allocate limited study time across four courses. Test how priorities change the recommendation.</p></header>
+<section class="card"><h2>Scenario inputs</h2><p class="muted">Each block is 30 minutes. Each subject receives 1–6 blocks. Weights represent assumed urgency on a 1–5 scale.</p>
+<label>Available blocks <b id="budgetLabel"></b><input id="budget" type="range" min="4" max="24" value="12"></label>
+<div id="weights"></div><button id="reset">Reset scenario</button></section>
+<section class="card" aria-live="polite"><h2>Recommended allocation</h2><div class="stats"><div class="stat">Model score<strong id="score"></strong></div><div class="stat">Equal split score<strong id="base"></strong></div><div class="stat">Improvement<strong id="gain"></strong></div></div><div id="allocation"></div><p class="muted">Bars show recommended blocks out of six. Scores are hypothetical utility units, not predicted grades.</p></section>
+<section class="card"><h2>How it works</h2><p>For subject i, the kth block contributes wᵢ/k. The model checks every feasible allocation and selects the highest total utility. The baseline distributes blocks as evenly as possible in subject order.</p><p class="muted">The model assumes diminishing returns and independent subjects. Real learning may violate both assumptions.</p></section></main>
+<script>
+const names=['Calculus','Chemistry','Programming','Linear algebra'], defaults=[5,4,3,2];
+const weights=document.getElementById('weights');
+names.forEach((n,i)=>{const l=document.createElement('label');l.innerHTML=n+' urgency <b id="wLabel'+i+'"></b><input type="range" min="1" max="5" value="'+defaults[i]+'" id="w'+i+'">';weights.appendChild(l)});
+function utility(a,w){return a.reduce((s,n,i)=>s+Array.from({length:n},(_,k)=>w[i]/(k+1)).reduce((x,y)=>x+y,0),0)}
+function solve(b,w){let best=null,v=-Infinity;for(let a=1;a<=6;a++)for(let c=1;c<=6;c++)for(let d=1;d<=6;d++)for(let e=1;e<=6;e++){const x=[a,c,d,e];if(a+c+d+e!==b)continue;const s=utility(x,w);if(s>v+1e-9||Math.abs(s-v)<1e-9){v=s;best=x}}return best}
+function update(){const b=+document.getElementById('budget').value,w=names.map((_,i)=>+document.getElementById('w'+i).value);document.getElementById('budgetLabel').textContent=b+' ('+b/2+' hours)';w.forEach((x,i)=>document.getElementById('wLabel'+i).textContent=x);const a=solve(b,w),base=names.map((_,i)=>Math.floor(b/4)+(i<b%4?1:0)),s=utility(a,w),bs=utility(base,w);document.getElementById('score').textContent=s.toFixed(2);document.getElementById('base').textContent=bs.toFixed(2);document.getElementById('gain').textContent=((s/bs-1)*100).toFixed(2)+'%';document.getElementById('allocation').innerHTML=names.map((n,i)=>'<div class="row"><b>'+n+'</b> · '+a[i]+' blocks ('+a[i]*30+' min) · baseline '+base[i]+'<div class="track"><div class="bar" style="width:'+a[i]/6*100+'%"></div></div></div>').join('')}
+document.querySelectorAll('input').forEach(e=>e.addEventListener('input',update));document.getElementById('reset').onclick=()=>{document.getElementById('budget').value=12;defaults.forEach((w,i)=>document.getElementById('w'+i).value=w);update()};update();
+</script></html>
