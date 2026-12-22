@@ -1,0 +1,102 @@
+[
+  {
+    "budget_blocks": 12,
+    "weights": [
+      5,
+      4,
+      3,
+      2
+    ],
+    "optimal_blocks": [
+      5,
+      4,
+      2,
+      1
+    ],
+    "baseline_blocks": [
+      3,
+      3,
+      3,
+      3
+    ],
+    "optimal_score": "105/4",
+    "baseline_score": "77/3",
+    "optimal_decimal": 26.25,
+    "baseline_decimal": 25.6667
+  },
+  {
+    "budget_blocks": 8,
+    "weights": [
+      5,
+      4,
+      3,
+      2
+    ],
+    "optimal_blocks": [
+      3,
+      2,
+      2,
+      1
+    ],
+    "baseline_blocks": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "optimal_score": "65/3",
+    "baseline_score": "21",
+    "optimal_decimal": 21.6667,
+    "baseline_decimal": 21.0
+  },
+  {
+    "budget_blocks": 16,
+    "weights": [
+      5,
+      4,
+      3,
+      2
+    ],
+    "optimal_blocks": [
+      6,
+      5,
+      3,
+      2
+    ],
+    "baseline_blocks": [
+      4,
+      4,
+      4,
+      4
+    ],
+    "optimal_score": "1793/60",
+    "baseline_score": "175/6",
+    "optimal_decimal": 29.8833,
+    "baseline_decimal": 29.1667
+  },
+  {
+    "budget_blocks": 12,
+    "weights": [
+      2,
+      4,
+      3,
+      5
+    ],
+    "optimal_blocks": [
+      2,
+      4,
+      2,
+      4
+    ],
+    "baseline_blocks": [
+      3,
+      3,
+      3,
+      3
+    ],
+    "optimal_score": "105/4",
+    "baseline_score": "77/3",
+    "optimal_decimal": 26.25,
+    "baseline_decimal": 25.6667
+  }
+]
